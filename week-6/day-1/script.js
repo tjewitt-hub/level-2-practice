@@ -42,6 +42,7 @@ async function searchCharacters() {
   console.log(data);
 
   // Step 1: #2 - Take the Searching... message away so it isn't there after you get your results
+  statusText.textContent = "";
 
   // SUCCESS: one list item per character
   data.results.forEach(function (character) {
