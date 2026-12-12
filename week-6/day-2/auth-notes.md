@@ -23,4 +23,4 @@ Which file, and why doesn't it get pushed?
 - My key lives in the config.js file. It doesn't get pushed because the file is hidden to where it stays in the VS code when we commit due to it holding my API Key so no one else doesn't take it.
 
 ## Could I put this page on GitHub Pages? Why not?
-- 
+- Yes but I'd have to remove and replace my API key again then save and commit again due to my Key still being exposed even after hiding the config.js file.
