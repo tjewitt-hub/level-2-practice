@@ -58,42 +58,57 @@ async function search() {
         statusText.textContent = "No results found.";
         return;
     }
+    
 
     items.forEach(function (item) {
+        results.appendChild(makeCard(item));
+    
+    });
+    searchButton.addEventListener("click", search);
+
+    function makeCard(item) {
         const name = item.title;
 
         // Get author information
         const author = item.author_name ? item.author_name.join(", ") : "Unknown Author";
 
-        const row = document.createElement("li");
+        const card = document.createElement("div");
 
-        row.className = "list-group-item d-flex justify-content-between align-items-center list-group-item-action";
-        row.textContent = name;
+        card.className = "bg-white rounded-xl shadow p-4 list-group-item d-flex justify-content-between align-items-center list-group-item-action";
+        card.textContent = name;
+
+        const title = document.createElement("h2");
+        title.className = "text-lg font-semibold";
+        title.textContent = name;
+        card.appendChild(title);
         
         //Display author
         const authorText = document.createElement("span");
-        authorText.textContent = "_____" + author;
-        row.appendChild(authorText);
+        authorText.textContent = "__" + author;
+        card.appendChild(authorText);
 
         // Add button
         const addButton = document.createElement("button");
 
-        addButton.className = "btn btn-outline-dark btn-sm";
+        addButton.className = "mt-3 text-sm border rounded-full px-3 py-1 hover:bg-amber-100";
         addButton.textContent = "★ Add";
 
         addButton.addEventListener("click", function () {
             addToList(name);
         });
-        row.appendChild(addButton);
-        results.appendChild(row);
+
+        card.appendChild(title);
+        card.appendChild(addButton);
+        results.appendChild(card);
+        return card;
 
         if (items.length === 0) {
             statusText.textContent = "No results found.";
             return;
         }
-    });
+    }
 }
-searchButton.addEventListener("click", search);
+
 
 function addToList(name) {
     if (myList.includes(name)) {
@@ -110,10 +125,10 @@ function addToList(name) {
 function showList() {
     myListBox.textContent = "";
     myList.forEach(function (name) {
-        const row = document.createElement("li");
-        row.className = "list-group-item list-group-item-action";
-        row.textContent = `★ ${name}`;
-        myListBox.appendChild(row);
+        const card = document.createElement("div");
+        card.className = "list-group-item list-group-item-action";
+        card.textContent = `★ ${name}`;
+        myListBox.appendChild(card);
     });  
 }
 
