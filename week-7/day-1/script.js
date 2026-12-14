@@ -19,7 +19,28 @@ let favorites = [];
 //   - forEach over data: make an li called row with the text item.show.name.
 //     When row is clicked, call addFavorite(item.show.name). Add row to results.
 //   - After the function: searchButton calls searchShows on click.
+async function searchShows() {
+    console.log("Asking for:", searchBox.value);
+  const url = `https://api.tvmaze.com/search/shows?q=${searchBox.value}`;
+  console.log("From URL:", url);
 
+  const response = await fetch(url);
+  const data = await response.json();
+  console.log(data);
+
+  results.textContent = "";
+
+  data.forEach(function (item) {
+    const row = document.createElement("li");
+    row.className = "list-group-item list-group-item-action";
+    row.textContent = item.show.name;
+    row.addEventListener("click", function () {
+      addFavorite(item.show.name);
+    });
+    results.appendChild(row);
+  });
+}
+searchButton.addEventListener("click", searchShows);
 
 
 // Step 2: click a name to add it to favorites, and save it
@@ -27,7 +48,11 @@ let favorites = [];
 //   - Push name into favorites.
 //   - Save favorites in localStorage as "favorites" (use JSON.stringify).
 //   - Call showFavorites().
-
+function addFavorite(name) {
+    favorites.push(name);
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    showFavorites();
+}
 
 
 // Step 3: show the favorites list
@@ -35,10 +60,24 @@ let favorites = [];
 //   - Set favoritesList.textContent to "".
 //   - forEach over favorites: make an li called row with the text name.
 //     Add row to favoritesList.
-
+function showFavorites() {
+    favoritesBox.textContent = "";
+    favorites.forEach(function (name) {
+        const row = document.createElement("li");
+        row.className = "list-group-item list-group-item-action";
+        row.textContent = name;
+        favoritesList.appendChild(row);
+    })
+}
 
 
 // Step 4: load saved favorites when the page opens (not inside a function)
 //   - Get "favorites" from localStorage into a variable called saved.
 //   - If saved has something, JSON.parse it into favorites.
 //   - Call showFavorites().
+const saved = localStorage.getItem("favorites");
+if (saved) {
+    favorites = JSON.parse(saved);
+    
+}
+showFavorites();
