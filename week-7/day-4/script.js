@@ -164,7 +164,13 @@ function makeCard(item) {
         : "Unknown Author";
 
     const card = document.createElement("div");
+    
     card.className = "bg-white rounded-xl shadow p-4 list-group-item list-group-item-action";
+
+
+    if (myList.includes(name)) {
+        card.classList.add("ring-2", "ring-amber-400");
+    }
 
     // Open Library search results use cover_i for the cover ID.
     if (item.cover_i) {
@@ -178,7 +184,7 @@ function makeCard(item) {
     const title = document.createElement("h2");
     title.className = "text-lg font-semibold";
     title.textContent = name;
-    card.appendChild(title);
+    
 
     const authorText = document.createElement("span");
     authorText.textContent = author;
@@ -189,9 +195,11 @@ function makeCard(item) {
     addButton.textContent = "★ Add";
     addButton.addEventListener("click", function () {
         addToList(name);
+        card.classList.add("ring-2", "ring-amber-400");
     });
-    card.appendChild(addButton);
 
+    card.appendChild(title);
+    card.appendChild(addButton);
     return card;
 }
 
