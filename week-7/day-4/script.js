@@ -64,8 +64,7 @@ async function search() {
         results.appendChild(makeCard(item));
     
     });
-    searchButton.addEventListener("click", search);
-
+    
     function makeCard(item) {
         const name = item.title;
 
@@ -108,6 +107,7 @@ async function search() {
         }
     }
 }
+searchButton.addEventListener("click", search);
 
 
 function addToList(name) {
