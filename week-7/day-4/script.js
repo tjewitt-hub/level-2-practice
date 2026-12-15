@@ -276,3 +276,58 @@ clearButton.addEventListener("click", function () {
     localStorage.removeItem("myList");
     showList();
 });
+
+const noteName = document.getElementById("note-name");
+const noteStars = document.getElementById("note-stars");
+const noteText = document.getElementById("note-text");
+const noteSaveButton = document.getElementById("note-save");
+const notesBox = document.getElementById("notes");
+
+let notes = [];
+
+function saveNote() {
+    const note = {
+        name: noteName.value.trim(),
+        stars: noteStars.value.trim(),
+        text: noteText.value.trim(),
+    }
+
+    notes.unshift(note);
+    
+    localStorage.setItem("notes", JSON.stringify(notes));
+
+    showNotes();
+}    
+
+noteSaveButton.addEventListener("click", saveNote);
+
+function showNotes() {
+    notesBox.textContent = "";
+
+    notes.forEach(function (note) {
+        const Card = document.createElement("div");
+        Card.className = "bg-white rounded-xl shadow p-4 mb-4";
+
+        const title = document.createElement("h3");
+        title.textContent = note.name;
+
+        const stars = document.createElement("p");
+        stars.textContent = "★".repeat(note.stars);
+
+        const text = document.createElement("p");
+        text.textContent = note.text;   
+
+        Card.appendChild(title);
+        Card.appendChild(stars);
+        Card.appendChild(text);
+
+        notesBox.appendChild(Card);
+       }); 
+    }
+
+    const savedNotes = localStorage.getItem("notes");
+    if (savedNotes) {
+        notes = JSON.parse(savedNotes);
+    }
+
+    

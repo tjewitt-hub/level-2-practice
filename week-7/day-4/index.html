@@ -25,6 +25,26 @@
       <button id="clear-btn" class="text-xs underline text-slate-500">Clear my list</button>
     </section>
 
+    <section class="bg-white rounded-xl shadow p-4 mb-6">
+      <h2 class="text-lg font-semibold mb-2">★ Search results</h2>
+      <p class="text-sm text-slate-500">Click a card to add it to your list.</p>
+      <input id="note-name" placeholder="Name" class="border rounded-lg px-3 py-2 mb-2 w-full">
+      <select id="note-stars" class="border rounded-lg px-3 py-2 mb-2">
+        <option value="5">★★★★★</option>
+        <option value="4">★★★★</option>
+        <option value="3">★★★</option>
+        <option value="2">★★</option>
+        <option value="1">★</option>
+      </select> 
+
+      <!-- <label for="note-text">Notes</label> -->
+      <textarea id="note-text" placeholder="My Notes" class="border rounded-lg px-3 py-2 mb-2 w-full"></textarea>
+      
+      <button id="note-save" class="bg-amber-400 font-semibold rounded-lg px-4 py-2">Save Note</button>
+
+      <div id="notes" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-4"></div>
+    </section>
+
     <p id="status" class="font-bold mb-4"></p>
 
     <!-- Step 2: the grid classes go here -->
